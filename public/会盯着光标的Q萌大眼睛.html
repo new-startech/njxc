@@ -1,0 +1,143 @@
+<!-- 跟随光标的Q萌大眼睛组件 -->
+<div id="cursor-eyes-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+  <div style="display: flex; gap: 15px;">
+    <div class="cute-eye" style="width: 60px; height: 60px; background: white; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.2); border: 3px solid #ffcce6;">
+      <div class="eye-pupil" style="width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #4a235a, #1a0a1e); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.15s ease-out;"></div>
+    </div>
+    <div class="cute-eye" style="width: 60px; height: 60px; background: white; border-radius: 50%; position: relative; overflow: hidden; box-shadow: 0 0 10px rgba(0,0,0,0.2); border: 3px solid #ffcce6;">
+      <div class="eye-pupil" style="width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #4a235a, #1a0a1e); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: transform 0.15s ease-out;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 自执行函数，避免全局污染
+  'use strict';
+  
+  // 获取眼睛元素
+  const eyes = document.querySelectorAll('.cute-eye');
+  const pupils = document.querySelectorAll('.eye-pupil');
+  const widget = document.getElementById('cursor-eyes-widget');
+  
+  // 计算眼睛中心位置
+  function getEyeCenter(eye) {
+    const rect = eye.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+  }
+  
+  // 更新眼睛看向光标
+  function updateEyes(e) {
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+    
+    eyes.forEach((eye, index) => {
+      const eyeCenter = getEyeCenter(eye);
+      const dx = mouseX - eyeCenter.x;
+      const dy = mouseY - eyeCenter.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const maxMove = 15; // 瞳孔最大移动距离
+      
+      // 限制移动距离
+      const moveX = (dx / Math.max(distance, 1)) * Math.min(distance / 15, maxMove);
+      const moveY = (dy / Math.max(distance, 1)) * Math.min(distance / 15, maxMove);
+      
+      // 应用移动
+      pupils[index].style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+    });
+  }
+  
+  // 添加眨眼动画
+  function blinkEyes() {
+    pupils.forEach(pupil => {
+      const eye = pupil.parentElement;
+      eye.style.height = '5px';
+      eye.style.transition = 'height 0.1s';
+      
+      setTimeout(() => {
+        eye.style.height = '60px';
+        eye.style.transition = 'height 0.15s';
+      }, 100);
+    });
+    
+    // 随机眨眼间隔（3-6秒）
+    setTimeout(blinkEyes, 3000 + Math.random() * 3000);
+  }
+  
+  // 初始化函数
+  function initEyes() {
+    // 监听鼠标移动
+    document.addEventListener('mousemove', updateEyes);
+    
+    // 添加触摸屏支持
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches.length > 0) {
+        const touch = e.touches[0];
+        const fakeMouseEvent = new MouseEvent('mousemove', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        updateEyes(fakeMouseEvent);
+      }
+    }, { passive: true });
+    
+    // 鼠标离开窗口时重置眼睛
+    document.addEventListener('mouseleave', function() {
+      pupils.forEach(pupil => {
+        pupil.style.transform = 'translate(-50%, -50%)';
+      });
+    });
+    
+    // 开始眨眼
+    setTimeout(blinkEyes, 2000);
+    
+    // 添加可拖动功能
+    let isDragging = false;
+    let dragOffset = { x: 0, y: 0 };
+    
+    widget.addEventListener('mousedown', function(e) {
+      isDragging = true;
+      const rect = widget.getBoundingClientRect();
+      dragOffset.x = e.clientX - rect.left;
+      dragOffset.y = e.clientY - rect.top;
+      widget.style.cursor = 'grabbing';
+    });
+    
+    document.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      
+      widget.style.left = (e.clientX - dragOffset.x) + 'px';
+      widget.style.top = (e.clientY - dragOffset.y) + 'px';
+      widget.style.right = 'auto';
+      widget.style.bottom = 'auto';
+    });
+    
+    document.addEventListener('mouseup', function() {
+      isDragging = false;
+      widget.style.cursor = 'grab';
+    });
+    
+    widget.style.cursor = 'grab';
+  }
+  
+  // 页面加载完成后初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEyes);
+  } else {
+    initEyes();
+  }
+  
+  // 提供销毁方法（如果需要）
+  window.destroyCursorEyes = function() {
+    document.removeEventListener('mousemove', updateEyes);
+    document.removeEventListener('touchmove', updateEyes);
+    document.removeEventListener('mouseleave', updateEyes);
+    if (widget && widget.parentNode) {
+      widget.parentNode.removeChild(widget);
+    }
+  };
+})();
+</script>
