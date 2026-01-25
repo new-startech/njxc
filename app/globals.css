@@ -1,0 +1,983 @@
+/* 全局变量与重置 */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --accent-color: #0066cc;
+    --accent-secondary: #004d99;
+    --button-border: #0066cc;
+    --button-hover-bg: #0066cc;
+    --button-hover-text: #ffffff;
+    --footer-bg: #f8f9fa;
+    --footer-border: #dee2e6;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 102, 204, 0.1);
+    --error-color: #ff6b6b;
+    --success-color: #51cf66;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuOKfMZg.ttf) format('truetype');
+}
+
+/* 简单过渡动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 页眉区域 - 简单动画 */
+header {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.logo-container {
+    display: inline-block;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.logo-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 102, 204, 0.1);
+}
+
+.logo {
+    width: 200px;
+    height: auto;
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+.logo.loaded {
+    opacity: 1;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    opacity: 0.8;
+}
+
+/* 按钮区域 */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0 3rem;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid var(--button-border);
+    color: var(--text-color);
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+}
+
+.btn:hover {
+    background: var(--button-hover-bg);
+    color: var(--button-hover-text);
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+}
+
+.btn i {
+    font-size: 1.1rem;
+}
+
+/* 内容区域 */
+section {
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.section-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.section-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 102, 204, 0.1);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    text-align: center;
+    font-weight: 700;
+}
+
+.section-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* 加入我们区域 */
+.join-container {
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+.tally-form {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 服务模块 */
+.services-section {
+    position: relative;
+}
+
+.services-container {
+    position: relative;
+    min-height: 400px;
+}
+
+/* ==================== */
+/* 文件切换器样式 */
+/* ==================== */
+
+.file-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: rgba(0, 102, 204, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 102, 204, 0.1);
+}
+
+.file-loading,
+.no-files {
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.file-loading i,
+.no-files i {
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+.file-switcher {
+    width: 100%;
+}
+
+.file-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.file-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--button-border);
+    background: white;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+    justify-content: center;
+}
+
+.file-btn:hover {
+    background: var(--button-hover-bg);
+    color: var(--button-hover-text);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+}
+
+.file-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+}
+
+.file-btn.active:hover {
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+}
+
+.file-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: normal;
+    opacity: 0.9;
+}
+
+.content-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+
+.current-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    padding: 8px 15px;
+    background: rgba(0, 102, 204, 0.05);
+    border-radius: 8px;
+}
+
+.current-file i {
+    font-size: 1rem;
+}
+
+.current-file strong {
+    color: var(--accent-secondary);
+    margin-left: 5px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.control-buttons .control-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border: 2px solid var(--accent-color);
+}
+
+.control-buttons .control-btn:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.control-buttons .control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.control-buttons .control-btn:disabled:hover {
+    background: transparent;
+    color: var(--accent-color);
+    transform: none;
+}
+
+.services-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.services-controls .control-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+}
+
+.services-content {
+    max-height: 700px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 12px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #eaeaea;
+}
+
+/* 文档操作按钮样式 - 新增 */
+.document-actions {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.05) 0%, rgba(0, 102, 204, 0.1) 100%);
+    border-radius: 12px;
+    border: 1px solid rgba(0, 102, 204, 0.15);
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.document-actions::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-secondary));
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    border: none;
+    outline: none;
+    min-height: 44px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.action-btn:hover::before {
+    opacity: 1;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.25);
+}
+
+.action-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 102, 204, 0.2);
+}
+
+.action-btn i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.action-btn:hover i {
+    transform: scale(1.1);
+}
+
+.action-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.new-tab-btn {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.new-tab-btn:hover {
+    background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-color) 100%);
+    color: white;
+}
+
+.fullscreen-btn {
+    background: white;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color) !important;
+}
+
+.fullscreen-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color) !important;
+}
+
+.download-btn {
+    background: white;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color) !important;
+}
+
+.download-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color) !important;
+}
+
+.view-details-btn {
+    background: rgba(0, 102, 204, 0.1);
+    color: var(--accent-color);
+    border: 2px solid transparent !important;
+}
+
+.view-details-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color) !important;
+}
+
+/* 公众号二维码区域 */
+.qrcode-section {
+    margin-top: 4rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.qrcode-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.qrcode-image-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+    transition: var(--transition);
+}
+
+.qrcode-image-wrapper:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 102, 204, 0.15);
+}
+
+.qrcode-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--glass-border);
+}
+
+.qrcode-caption {
+    text-align: center;
+    color: var(--accent-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.qrcode-description {
+    text-align: center;
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 页脚区域 */
+footer {
+    background: var(--footer-bg);
+    border-top: 1px solid var(--footer-border);
+    padding: 3rem 0 2rem;
+    text-align: center;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    gap: 3rem;
+    padding: 0 2rem;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+}
+
+.footer-section-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-link {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: var(--transition);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-link:hover {
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.footer-link i {
+    font-size: 0.9rem;
+    width: 20px;
+}
+
+.footer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.control-btn {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    padding: 10px 24px;
+    color: var(--accent-color);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-btn:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.copyright {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex !important;
+}
+
+.modal-content {
+    background: white;
+    max-width: 700px;
+    width: 90%;
+    margin: 2rem;
+    padding: 2rem;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-height: 80vh;
+    overflow: hidden;
+}
+
+.close-btn {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    transition: var(--transition);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.05);
+}
+
+.close-btn:hover {
+    color: var(--accent-color);
+    background: rgba(0, 102, 204, 0.1);
+}
+
+.terms-content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.terms-content h3 {
+    color: var(--accent-color);
+    margin: 1.5rem 0 1rem;
+    font-size: 1.2rem;
+}
+
+.terms-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.terms-content strong {
+    color: var(--accent-secondary);
+}
+
+/* 加载状态 */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+.loading-container i {
+    margin-bottom: 20px;
+}
+
+.loading-container p {
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--error-color);
+}
+
+.error-container i {
+    margin-bottom: 20px;
+}
+
+.error-container p {
+    margin: 15px 0;
+    font-size: 1rem;
+}
+
+.error-container .control-btn {
+    margin-top: 10px;
+}
+
+.empty-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: #999;
+}
+
+.empty-container i {
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-container p {
+    font-size: 1rem;
+}
+
+/* 滚动条样式 */
+.services-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.services-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.services-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.services-content::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    header {
+        padding: 2rem 0 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .content-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .current-file {
+        justify-content: center;
+    }
+    
+    .control-buttons {
+        justify-content: center;
+    }
+    
+    .file-buttons {
+        justify-content: center;
+    }
+    
+    .file-btn {
+        flex: 1;
+        min-width: 120px;
+        max-width: 150px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+    }
+    
+    .footer-section {
+        text-align: center;
+    }
+    
+    .footer-links {
+        align-items: center;
+    }
+    
+    .footer-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .modal-content {
+        padding: 1.5rem;
+    }
+    
+    .section-container {
+        padding: 1.5rem;
+    }
+    
+    .tally-form {
+        height: 400px;
+    }
+    
+    .services-content {
+        max-height: 600px;
+        padding: 1rem;
+    }
+    
+    /* 文档操作按钮响应式 */
+    .document-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .action-btn {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .qrcode-container {
+        gap: 1.5rem;
+    }
+    
+    .qrcode-image-wrapper {
+        padding: 15px;
+    }
+    
+    .qrcode-image {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .file-btn {
+        min-width: 100px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .file-tag {
+        display: none;
+    }
+    
+    .control-buttons .control-btn {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+    
+    .qrcode-image {
+        max-width: 200px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .action-btn {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .action-btn i {
+        font-size: 0.9rem;
+    }
+}
