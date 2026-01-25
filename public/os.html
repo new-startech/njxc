@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奈境星辰</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --accent-color: #007acc;
+            --card-bg: #f8f9fa;
+            --card-border: #e0e0e0;
+            --button-bg: #007acc;
+            --button-hover-bg: #0066cc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 页面容器 */
+        .page-container {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-container.active {
+            display: flex;
+        }
+
+        /* 创始人页面 */
+        .founder-content {
+            max-width: 1100px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .founder-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .founder-header h1 {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .founder-header .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .founder-card {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .founder-image {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .founder-image img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .founder-info {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .founder-name {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .founder-title {
+            color: #666;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .founder-title span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .founder-bio {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .quote {
+            background: rgba(0, 122, 204, 0.05);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #444;
+        }
+
+        /* 二维码页面 */
+        .qr-content {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .qr-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .qr-header h1 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .qr-header .subtitle {
+            color: #666;
+        }
+
+        .qr-card {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--button-hover-bg);
+        }
+
+        .btn.hidden {
+            display: none;
+        }
+
+        /* 二维码容器 */
+        .qr-code-container {
+            margin: 30px 0;
+            padding: 25px;
+            background: white;
+            border: 2px dashed #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #qrcode {
+            margin: 0 auto;
+        }
+
+        #qrcode img {
+            display: block !important;
+            width: 200px !important;
+            height: 200px !important;
+        }
+
+        /* 导航按钮 */
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            background: transparent;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .founder-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .founder-title {
+                justify-content: center;
+            }
+            
+            .founder-image img {
+                max-width: 250px;
+            }
+            
+            .founder-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .founder-name {
+                font-size: 1.5rem;
+            }
+            
+            .qr-card {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-buttons {
+                bottom: 10px;
+                padding: 8px;
+            }
+            
+            .nav-btn {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .page-container {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .founder-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .founder-name {
+                font-size: 1.3rem;
+            }
+            
+            .qr-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 创始人页面 -->
+    <div id="founderPage" class="page-container active">
+        <div class="founder-content">
+            <div class="founder-header">
+                <h1>奈境星辰创始人</h1>
+                <div class="subtitle">数字未来的引领者与开拓者</div>
+            </div>
+            
+            <div class="founder-card">
+                <div class="founder-image">
+                    <img src="https://cdn.magicalapk.com/square/06ea25c2-fd6e-4231-afb3-a0c7c9dac33b.jpg" 
+                         alt="创始人XiaoYu" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMyMCAzMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMzIwIiBmaWxsPSIjRjBGMEYwIi8+CjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMCIgcj0iNjAiIGZpbGw9IiMwMDdBQ0MiIGZpbGwtb3BhY2l0eT0iMC4xIi8+CjxwYXRoIGQ9Ik0xNjAgODBDMTIwIDgwIDkwIDExMCA5MCAxNTBDOTAgMTkwIDEyMCAyMjAgMTYwIDIyMEMyMDAgMjIwIDIzMCAxOTAgMjMwIDE1MEMyMzAgMTEwIDIwMCA4MCAxNjAgODBaTTE2MCAxODBDMTQ1IDE4MCAxMzUgMTcwIDEzNSAxNTVDMTM1IDE0MCAxNDUgMTMwIDE2MCAxMzBDMTc1IDEzMCAxODUgMTQwIDE4NSAxNTVDMTg1IDE3MCAxNzUgMTgwIDE2MCAxODBaIiBmaWxsPSIjMDA3QUNDIi8+Cjwvc3ZnPgo='"
+                         loading="lazy">
+                </div>
+                
+                <div class="founder-info">
+                    <h2 class="founder-name">XiaoYu</h2>
+                    <div class="founder-title">
+                        <span><i class="fas fa-rocket"></i> 奈境星辰创始人 & CEO</span>
+                        <span><i class="fas fa-lightbulb"></i> 数字创新专家</span>
+                        <span><i class="fas fa-star"></i> 技术梦想家</span>
+                    </div>
+                    
+                    <div class="founder-bio">
+                        <p>XiaoYu是奈境星辰的创始人和灵魂人物，一位充满远见的技术专家和数字创新者。凭借对技术的深刻理解和商业敏锐度，他带领团队在数字领域不断突破边界。</p>
+                    </div>
+                    
+                    <div class="quote">
+                        "技术不仅是工具，更是改变世界的语言。在奈境星辰，我们致力于用数字创新搭建现实与未来的桥梁。"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码页面 -->
+    <div id="qrPage" class="page-container">
+        <div class="qr-content">
+            <div class="qr-header">
+                <h1>二维码生成器</h1>
+                <div class="subtitle">快速生成可下载的二维码，分享您的数字内容</div>
+            </div>
+            
+            <div class="qr-card">
+                <div class="input-group">
+                    <label for="qrInput">输入要生成二维码的内容</label>
+                    <input type="text" id="qrInput" placeholder="输入网址、文本或其他内容">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn" id="generateBtn">
+                        <i class="fas fa-qrcode"></i> 生成二维码
+                    </button>
+                    <button class="btn hidden" id="downloadBtn">
+                        <i class="fas fa-download"></i> 下载二维码
+                    </button>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div id="qrcode"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航按钮 -->
+    <div class="nav-buttons">
+        <button class="nav-btn active" data-page="founder">创始人</button>
+        <button class="nav-btn" data-page="qr">二维码工具</button>
+    </div>
+
+    <script>
+        // 页面切换
+        const founderPage = document.getElementById('founderPage');
+        const qrPage = document.getElementById('qrPage');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const page = btn.dataset.page;
+                
+                // 更新按钮状态
+                navButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // 切换页面
+                if (page === 'founder') {
+                    founderPage.classList.add('active');
+                    qrPage.classList.remove('active');
+                } else {
+                    founderPage.classList.remove('active');
+                    qrPage.classList.add('active');
+                }
+            });
+        });
+
+        // 二维码功能
+        let qrCodeInstance = null;
+        let currentQRData = null;
+        
+        const qrInput = document.getElementById('qrInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const qrcodeDiv = document.getElementById('qrcode');
+        
+        generateBtn.addEventListener('click', generateQRCode);
+        downloadBtn.addEventListener('click', downloadQRCode);
+        
+        // 支持回车键生成
+        qrInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                generateQRCode();
+            }
+        });
+        
+        function generateQRCode() {
+            const content = qrInput.value.trim();
+            
+            if (!content) {
+                alert('请输入要生成二维码的内容');
+                return;
+            }
+            
+            // 清除旧的二维码
+            qrcodeDiv.innerHTML = '';
+            
+            // 创建新的二维码
+            qrCodeInstance = new QRCode(qrcodeDiv, {
+                text: content,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // 显示下载按钮
+            downloadBtn.classList.remove('hidden');
+            
+            // 保存二维码数据
+            setTimeout(() => {
+                const img = qrcodeDiv.querySelector('img');
+                if (img && img.src) {
+                    currentQRData = img.src;
+                }
+            }, 300);
+        }
+        
+        function downloadQRCode() {
+            if (!currentQRData) {
+                alert('请先生成二维码');
+                return;
+            }
+            
+            // 创建下载链接
+            const link = document.createElement('a');
+            link.download = 'qrcode.png';
+            link.href = currentQRData;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 动态加载 QRCode 库
+        function loadQRCodeLibrary() {
+            if (typeof QRCode === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+                script.onload = () => {
+                    console.log('QRCode library loaded successfully');
+                };
+                script.onerror = () => {
+                    console.error('Failed to load QRCode library');
+                    alert('二维码库加载失败，请刷新页面重试');
+                };
+                document.head.appendChild(script);
+            }
+        }
+
+        // 页面加载完成
+        window.addEventListener('DOMContentLoaded', () => {
+            // 加载 QRCode 库
+            loadQRCodeLibrary();
+            
+            // 检查图片加载失败
+            const founderImg = document.querySelector('.founder-image img');
+            founderImg.addEventListener('error', function() {
+                console.log('Image failed to load, using fallback');
+            });
+            
+            console.log('Page loaded successfully');
+        });
+    </script>
+</body>
+</html>
