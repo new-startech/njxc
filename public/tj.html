@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>智能统计系统</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --secondary: #7ED321;
+            --danger: #FF6B6B;
+            --background: #f8f9fa;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        #preview {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            background: #333;
+            border: 2px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--primary), #357ABD);
+            color: white;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .danger-btn {
+            background: linear-gradient(135deg, var(--danger), #FF5252);
+            color: white;
+        }
+
+        .status-list {
+            margin: 20px 0;
+            padding: 0;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.02);
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .stats-summary {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .completed-badge {
+            background: rgba(122, 222, 33, 0.15);
+            color: var(--secondary);
+        }
+
+        .pending-badge {
+            background: rgba(255, 107, 107, 0.15);
+            color: var(--danger);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+            
+            #preview {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 style="margin:0;font-size:2.5em;color:var(--primary)">
+            <i class="fas fa-chart-line"></i> 奈境星辰-智能统计系统
+        </h1>
+        <p style="color:#666;margin-top:8px">扫描二维码统计情况</p>
+    </div>
+
+    <div class="container">
+        <!-- 左侧摄像头面板 -->
+        <div>
+            <div class="panel">
+                <div style="display: grid; gap: 12px">
+                    <button class="primary-btn" onclick="startScanner()">
+                        <i class="fas fa-video"></i> 启动摄像头扫描
+                    </button>
+                    <button class="danger-btn" onclick="clearData()">
+                        <i class="fas fa-trash-alt"></i> 清除数据
+                    </button>
+                    <button class="primary-btn" onclick="exportData()">
+                        <i class="fas fa-file-export"></i> 导出TXT
+                    </button>
+                    <button class="primary-btn" onclick="copyStats()">
+                        <i class="fas fa-copy"></i> 复制统计
+                    </button>
+                </div>
+                <video id="preview"></video>
+            </div>
+        </div>
+
+        <!-- 右侧统计面板 -->
+        <div>
+            <div class="panel">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+                    <div>
+                        <h2 style="margin:0">
+                            <span class="badge completed-badge">✅</span>
+                            已完成（<span id="completedCount">0</span>）
+                        </h2>
+                        <div id="completedList" class="status-list" style="margin-top:15px"></div>
+                    </div>
+                    <div>
+                        <h2 style="margin:0">
+                            <span class="badge pending-badge">⏳</span>
+                            未完成（<span id="pendingCount">0</span>）
+                        </h2>
+                        <div id="pendingList" class="status-list" style="margin-top:15px"></div>
+                    </div>
+                </div>
+
+                <div class="stats-summary">
+                    <h3 style="margin:0 0 15px"><i class="fas fa-chart-pie"></i> 统计概览</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px">
+                        <div>
+                            <div style="color:#666;font-size:0.9em">总人数</div>
+                            <div style="font-size:1.4em;font-weight:600" id="totalCount">0</div>
+                        </div>
+                        <div>
+                            <div style="color:#666;font-size:0.9em">完成率</div>
+                            <div style="font-size:1.4em;font-weight:600" id="completionRate">0%</div>
+                        </div>
+                        <div>
+                            <div style="color:#666;font-size:0.9em">最后更新</div>
+                            <div style="font-size:1.1em" id="lastUpdate">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script>
+        let videoElement = document.querySelector("#preview");
+        let scannerInterval;
+        let students = JSON.parse(localStorage.getItem('students')) || {};
+        let currentStream = null;
+
+        // 启动摄像头
+        async function startScanner() {
+            try {
+                // 停止现有摄像头
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                }
+
+                currentStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: {
+                        facingMode: "environment",
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                
+                videoElement.srcObject = currentStream;
+                videoElement.playsInline = true;
+                await videoElement.play();
+                scannerInterval = setInterval(scanQRCode, 500);
+            } catch (err) {
+                alert('摄像头访问失败，请确保：\n1. 已授予摄像头权限\n2. 使用HTTPS协议\n3. 设备支持摄像头');
+                console.error('摄像头错误:', err);
+            }
+        }
+
+        // 扫描二维码
+        function scanQRCode() {
+            if (videoElement.readyState !== videoElement.HAVE_ENOUGH_DATA) return;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = videoElement.videoWidth;
+            canvas.height = videoElement.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const code = jsQR(imageData.data, imageData.width, imageData.height);
+
+            if (code) {
+                handleStudent(code.data);
+                beep(); // 扫描成功提示音
+            }
+        }
+
+        // 生成提示音
+        function beep() {
+            const ctx = new AudioContext();
+            const oscillator = ctx.createOscillator();
+            const gainNode = ctx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(ctx.destination);
+            
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(800, ctx.currentTime);
+            gainNode.gain.setValueAtTime(0.1, ctx.currentTime);
+            
+            oscillator.start();
+            setTimeout(() => oscillator.stop(), 100);
+        }
+
+        // 处理学生数据
+        function handleStudent(name) {
+            if (!students[name]) {
+                students[name] = {
+                    status: 'completed',
+                    timestamp: new Date().toLocaleString()
+                };
+                saveData();
+                updateLists();
+            }
+        }
+
+        // 切换状态
+        function toggleStatus(name) {
+            students[name].status = students[name].status === 'completed' ? 'pending' : 'completed';
+            saveData();
+            updateLists();
+        }
+
+        // 保存数据
+        function saveData() {
+            localStorage.setItem('students', JSON.stringify(students));
+        }
+
+        // 清除数据
+        function clearData() {
+            if (confirm('确定要清除所有数据吗？')) {
+                localStorage.clear();
+                students = {};
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                    currentStream = null;
+                }
+                updateLists();
+            }
+        }
+
+        // 导出TXT
+        function exportData() {
+            const text = generateStatsText();
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `统计结果_${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 复制统计
+        async function copyStats() {
+            try {
+                const text = generateStatsText();
+                await navigator.clipboard.writeText(text);
+                alert('统计结果已复制到剪贴板！');
+            } catch (err) {
+                alert('复制失败，请手动复制内容');
+            }
+        }
+
+        // 生成统计文本
+        function generateStatsText() {
+            const completed = [];
+            const pending = [];
+            
+            const sortedNames = Object.keys(students).sort((a, b) => a.localeCompare(b));
+            
+            sortedNames.forEach(name => {
+                students[name].status === 'completed' ? completed.push(name) : pending.push(name);
+            });
+
+            const timestamp = new Date().toLocaleString();
+            const total = completed.length + pending.length;
+            const rate = total > 0 ? (completed.length / total * 100).toFixed(1) : 0;
+
+            return `📊 作业统计结果 ${timestamp}
+
+✅ 已统计（${completed.length}人）：
+${completed.map(name => `● ${name}`).join('\n')}
+
+❌ 未统计（${pending.length}人）：
+${pending.map(name => `● ${name}`).join('\n')}
+
+------------------------
+总人数：${total}人
+完成率：${rate}%`;
+        }
+
+        // 更新列表
+        function updateLists() {
+            const [completedList, pendingList] = ['completedList', 'pendingList'].map(id => 
+                document.getElementById(id)
+            );
+            
+            completedList.innerHTML = pendingList.innerHTML = '';
+            
+            const sortedStudents = Object.entries(students).sort((a, b) => 
+                new Date(b[1].timestamp) - new Date(a[1].timestamp)
+            );
+            
+            sortedStudents.forEach(([name, info]) => {
+                const div = document.createElement('div');
+                div.className = 'student-item';
+                div.innerHTML = `
+                    <div>
+                        <span style="font-weight:500">${name}</span>
+                        <small style="color:#666">${info.timestamp}</small>
+                    </div>
+                    <button class="${info.status === 'completed' ? 'primary-btn' : 'danger-btn'}" 
+                            onclick="toggleStatus('${name}')">
+                        ${info.status === 'completed' ? '✅ 已统计' : '❌ 未统计'}
+                    </button>
+                `;
+                
+                (info.status === 'completed' ? completedList : pendingList).appendChild(div);
+            });
+
+            document.getElementById('completedCount').textContent = completedList.children.length;
+            document.getElementById('pendingCount').textContent = pendingList.children.length;
+            updateStats();
+        }
+
+        // 更新统计
+        function updateStats() {
+            const total = Object.keys(students).length;
+            const completed = Object.values(students).filter(s => s.status === 'completed').length;
+            const rate = total > 0 ? (completed / total * 100).toFixed(1) : 0;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('completionRate').textContent = rate + '%';
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+        }
+
+        // 初始化
+        updateLists();
+
+        // 页面关闭时关闭摄像头
+        window.addEventListener('beforeunload', () => {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html>
