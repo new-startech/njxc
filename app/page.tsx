@@ -48,7 +48,7 @@ const translations = {
     'current-viewing': '当前查看',
     'file-error': '文件加载失败',
     'open-new-tab': '新标签页',
-    'open-fullscreen': '全屏查看',
+    'open-fullscreen': '全屏查看（推荐）',
     'download-file': '下载',
     'view-raw': '查看源码',
     'document-actions': '文档操作',
