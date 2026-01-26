@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国历史时间轴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SimSun', '宋体', serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 30px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666666;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        /* 时间轴容器 */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* 时间轴中间竖线 */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: #cccccc;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+            z-index: 1;
+        }
+        
+        /* 时间轴项目容器 */
+        .era-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            z-index: 2;
+        }
+        
+        /* 左右交替布局 */
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        /* 时间轴节点 */
+        .era-container::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: #ffffff;
+            border: 3px solid #333333;
+            border-radius: 50%;
+            top: 30px;
+            z-index: 3;
+        }
+        
+        .left::after {
+            right: -8px;
+        }
+        
+        .right::after {
+            left: -8px;
+        }
+        
+        /* 时代内容 */
+        .era-content {
+            padding: 20px 30px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #333333;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .right .era-content {
+            border-left: none;
+            border-right: 4px solid #333333;
+        }
+        
+        .era-title {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #222222;
+        }
+        
+        .era-period {
+            font-size: 1.1rem;
+            color: #666666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .era-description {
+            font-size: 1.05rem;
+            color: #444444;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .era-events {
+            font-size: 1rem;
+            color: #555555;
+            padding-left: 20px;
+        }
+        
+        .era-events li {
+            margin-bottom: 8px;
+        }
+        
+        /* 响应式设计 */
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .era-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .era-container::after {
+                left: 23px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+            
+            .right::after, .left::after {
+                left: 23px;
+            }
+            
+            .era-content {
+                border-left: 4px solid #333333;
+                border-right: none;
+            }
+            
+            .right .era-content {
+                border-left: 4px solid #333333;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px 0;
+            color: #888888;
+            font-size: 0.95rem;
+            border-top: 1px solid #eeeeee;
+        }
+        
+        /* 动画效果 */
+        .era-container {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .era-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>中国历史时间轴</h1>
+        <div class="subtitle">从远古时代到现代中国 · 上下五千年文明历程</div>
+    </div>
+    
+    <div class="timeline">
+        <!-- 史前时期 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">史前时期</h2>
+                <div class="era-period">约公元前2100年以前</div>
+                <p class="era-description">中国史前时期包括旧石器时代、新石器时代以及传说中的三皇五帝时期。这个时期是中国文明的起源阶段，出现了早期的人类活动和文化发展。</p>
+                <ul class="era-events">
+                    <li>元谋人、北京人等古人类活动</li>
+                    <li>仰韶文化、龙山文化等新石器时代文化</li>
+                    <li>传说中的三皇五帝时期</li>
+                    <li>原始农业和畜牧业的出现</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 夏朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">夏朝</h2>
+                <div class="era-period">约公元前2070年 - 约公元前1600年</div>
+                <p class="era-description">中国史书记载的第一个世袭制王朝。虽然夏朝的存在曾受到质疑，但二里头遗址的发现为夏朝的存在提供了考古学证据。</p>
+                <ul class="era-events">
+                    <li>大禹治水的传说</li>
+                    <li>世袭制代替禅让制</li>
+                    <li>早期国家形态的形成</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 商朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">商朝</h2>
+                <div class="era-period">约公元前1600年 - 约公元前1046年</div>
+                <p class="era-description">中国历史上第一个有直接文字记载的王朝。商朝创造了灿烂的青铜文明，甲骨文的发现为研究商代历史提供了重要资料。</p>
+                <ul class="era-events">
+                    <li>甲骨文的出现和使用</li>
+                    <li>青铜器制作达到高峰</li>
+                    <li>商王武丁时期的繁荣</li>
+                    <li>纣王暴政导致灭亡</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 周朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">周朝</h2>
+                <div class="era-period">约公元前1046年 - 公元前256年</div>
+                <p class="era-description">周朝分为西周和东周两个时期，是中国历史上延续时间最长的王朝。周朝奠定了中国封建制度的基础，儒家思想的源头可追溯至此。</p>
+                <ul class="era-events">
+                    <li>西周：分封制、宗法制确立</li>
+                    <li>东周分为春秋和战国时期</li>
+                    <li>百家争鸣的思想繁荣</li>
+                    <li>孔子创立儒家思想</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 秦朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">秦朝</h2>
+                <div class="era-period">公元前221年 - 公元前206年</div>
+                <p class="era-description">中国历史上第一个大一统王朝，由秦始皇建立。秦朝虽短暂，但确立的中央集权制度影响中国两千余年。</p>
+                <ul class="era-events">
+                    <li>秦始皇统一六国</li>
+                    <li>统一文字、货币、度量衡</li>
+                    <li>修筑长城和驰道</li>
+                    <li>焚书坑儒事件</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 汉朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">汉朝</h2>
+                <div class="era-period">公元前202年 - 公元220年</div>
+                <p class="era-description">汉朝分为西汉和东汉，是中国历史上强盛的王朝之一。汉朝时期中国文化得到极大发展，儒家思想成为正统思想。</p>
+                <ul class="era-events">
+                    <li>文景之治、汉武盛世</li>
+                    <li>张骞出使西域，开辟丝绸之路</li>
+                    <li>司马迁完成《史记》</li>
+                    <li>佛教传入中国</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 三国两晋南北朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">三国两晋南北朝</h2>
+                <div class="era-period">公元220年 - 公元589年</div>
+                <p class="era-description">这是一个分裂与融合的时期，政权更迭频繁，民族大融合加速，文化上呈现多元化发展。</p>
+                <ul class="era-events">
+                    <li>三国鼎立（魏、蜀、吴）</li>
+                    <li>西晋短暂统一，五胡乱华</li>
+                    <li>南北朝对峙</li>
+                    <li>佛教广泛传播，石窟艺术兴盛</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 隋朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">隋朝</h2>
+                <div class="era-period">公元581年 - 公元618年</div>
+                <p class="era-description">隋朝结束了长期分裂的局面，重新统一中国。虽然短暂，但开创的制度为唐朝的繁荣奠定了基础。</p>
+                <ul class="era-events">
+                    <li>隋文帝杨坚统一全国</li>
+                    <li>创立科举制度</li>
+                    <li>修建大运河</li>
+                    <li>隋炀帝暴政导致灭亡</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 唐朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">唐朝</h2>
+                <div class="era-period">公元618年 - 公元907年</div>
+                <p class="era-description">唐朝是中国历史上最强盛的王朝之一，政治开明，经济繁荣，文化昌盛，对外开放程度高，是当时世界上最先进的国家。</p>
+                <ul class="era-events">
+                    <li>贞观之治、开元盛世</li>
+                    <li>诗歌创作达到顶峰（李白、杜甫）</li>
+                    <li>丝绸之路贸易繁荣</li>
+                    <li>安史之乱由盛转衰</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 宋朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">宋朝</h2>
+                <div class="era-period">公元960年 - 公元1279年</div>
+                <p class="era-description">宋朝分为北宋和南宋，是中国历史上经济、文化、科技高度繁荣的时代。但军事相对较弱，面临北方民族的威胁。</p>
+                <ul class="era-events">
+                    <li>商品经济高度发展</li>
+                    <li>活字印刷术发明</li>
+                    <li>宋词繁荣（苏轼、李清照）</li>
+                    <li>王安石变法</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 元朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">元朝</h2>
+                <div class="era-period">公元1271年 - 公元1368年</div>
+                <p class="era-description">由蒙古族建立的中国历史上第一个由少数民族建立的大一统王朝。元朝疆域辽阔，中外交流频繁。</p>
+                <ul class="era-events">
+                    <li>忽必烈建立元朝</li>
+                    <li>马可·波罗来华</li>
+                    <li>元曲繁荣（关汉卿）</li>
+                    <li>实行四等人制度</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 明朝 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">明朝</h2>
+                <div class="era-period">公元1368年 - 公元1644年</div>
+                <p class="era-description">明朝是中国历史上最后一个由汉族建立的大一统王朝。初期国力强盛，后期政治腐败，内外交困。</p>
+                <ul class="era-events">
+                    <li>明太祖朱元璋建立明朝</li>
+                    <li>郑和七下西洋</li>
+                    <li>修建北京城和紫禁城</li>
+                    <li>李自成起义，明朝灭亡</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 清朝 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">清朝</h2>
+                <div class="era-period">公元1644年 - 公元1912年</div>
+                <p class="era-description">中国历史上最后一个封建王朝，由满族建立。前期康雍乾盛世国力强盛，后期闭关锁国，逐渐落后于世界。</p>
+                <ul class="era-events">
+                    <li>康雍乾盛世</li>
+                    <li>鸦片战争，签订不平等条约</li>
+                    <li>太平天国运动</li>
+                    <li>辛亥革命，清朝灭亡</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 中华民国 -->
+        <div class="era-container right">
+            <div class="era-content">
+                <h2 class="era-title">中华民国</h2>
+                <div class="era-period">公元1912年 - 公元1949年</div>
+                <p class="era-description">中国历史上第一个共和制国家，结束了中国两千多年的封建帝制。这一时期经历了军阀混战、抗日战争和国共内战。</p>
+                <ul class="era-events">
+                    <li>辛亥革命推翻帝制</li>
+                    <li>五四新文化运动</li>
+                    <li>抗日战争（1937-1945）</li>
+                    <li>国共内战</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 中华人民共和国 -->
+        <div class="era-container left">
+            <div class="era-content">
+                <h2 class="era-title">中华人民共和国</h2>
+                <div class="era-period">公元1949年 - 至今</div>
+                <p class="era-description">1949年10月1日成立，中国进入社会主义时期。经过改革开放，中国在经济、科技、文化等方面取得显著成就。</p>
+                <ul class="era-events">
+                    <li>1949年新中国成立</li>
+                    <li>1978年改革开放</li>
+                    <li>经济快速发展，成为世界第二大经济体</li>
+                    <li>科技、文化、教育全面进步</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>中国历史时间轴 · 中华文明五千年 · 不断更新中</p>
+        <p>本时间轴仅展示中国历史主要阶段和事件，更多细节请参考专业历史资料</p>
+    </div>
+
+    <script>
+        // 滚动动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const eraContainers = document.querySelectorAll('.era-container');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            eraContainers.forEach(container => {
+                observer.observe(container);
+            });
+        });
+    </script>
+</body>
+</html>
