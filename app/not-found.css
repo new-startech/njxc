@@ -1,0 +1,442 @@
+/* app/not-found.css - 独立404页面样式 */
+/* 不需要导入到globals.css */
+
+.not-found-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2a 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* === 浮动数字背景 === */
+.floating-numbers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.floating-number {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0066cc;
+  animation: floatNumber 15s linear infinite;
+}
+
+.floating-number:nth-child(2n) {
+  color: #51cf66;
+  animation-duration: 18s;
+}
+
+.floating-number:nth-child(3n) {
+  color: #ff6b6b;
+  animation-duration: 20s;
+}
+
+@keyframes floatNumber {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* === 数字矩阵网格 === */
+.matrix-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 2px;
+  opacity: 0.05;
+  z-index: 0;
+}
+
+.grid-cell {
+  background: rgba(0, 102, 204, 0.1);
+  border-radius: 2px;
+  animation: gridPulse 3s ease-in-out infinite;
+}
+
+.grid-cell:nth-child(4n) {
+  background: rgba(81, 207, 102, 0.1);
+  animation-delay: 0.5s;
+}
+
+.grid-cell:nth-child(4n + 1) {
+  background: rgba(255, 107, 107, 0.1);
+  animation-delay: 1s;
+}
+
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* === 主要内容区域 === */
+.not-found-content {
+  max-width: 700px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 50px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-align: center;
+  animation: contentAppear 0.8s ease-out;
+}
+
+@keyframes contentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* === 动态404效果 === */
+.dynamic-404 {
+  position: relative;
+  margin: 40px 0;
+}
+
+.dynamic-digits {
+  display: inline-flex;
+  gap: 30px;
+  position: relative;
+  filter: url(#glow);
+}
+
+.digit {
+  font-size: 160px;
+  font-weight: 900;
+  color: transparent;
+  background: linear-gradient(45deg, #0066cc, #51cf66);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 30px currentColor;
+  position: relative;
+  animation: digitFloat 4s ease-in-out infinite;
+}
+
+.digit:nth-child(2) {
+  animation-delay: 0.5s;
+  background: linear-gradient(45deg, #51cf66, #ff6b6b);
+}
+
+.digit:nth-child(3) {
+  animation-delay: 1s;
+  background: linear-gradient(45deg, #ff6b6b, #0066cc);
+}
+
+.digit::before {
+  content: attr(data-number);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  z-index: -1;
+}
+
+@keyframes digitFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(2deg);
+  }
+}
+
+/* === 文字效果 === */
+.error-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 30px 0 20px;
+  position: relative;
+}
+
+.error-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #0066cc, transparent);
+  border-radius: 2px;
+}
+
+.error-desc {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* === 数字翻牌器 === */
+.flip-counter {
+  display: inline-flex;
+  gap: 5px;
+  margin: 30px auto;
+  perspective: 500px;
+}
+
+.flip-digit {
+  width: 60px;
+  height: 80px;
+  background: rgba(0, 102, 204, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: #51cf66;
+  position: relative;
+  overflow: hidden;
+  animation: flip 1s ease-in-out infinite;
+}
+
+.flip-digit:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.flip-digit:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes flip {
+  0%, 100% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(180deg);
+  }
+}
+
+/* === 主要按钮 === */
+.redirect-button {
+  display: inline-block;
+  padding: 20px 50px;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #0066cc, #004d99);
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 30px 0;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 10px 30px rgba(0, 102, 204, 0.4),
+    0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.redirect-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.redirect-button:hover::before {
+  left: 100%;
+}
+
+.redirect-button:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 
+    0 15px 40px rgba(0, 102, 204, 0.6),
+    0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.redirect-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* === 快捷链接 === */
+.quick-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.quick-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  min-width: 120px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quick-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+  border-color: #0066cc;
+}
+
+.link-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.link-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* === 科技感扫描线 === */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    #0066cc, 
+    #51cf66, 
+    #ff6b6b, 
+    transparent
+  );
+  animation: scan 2s linear infinite;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* === 响应式设计 === */
+@media (max-width: 768px) {
+  .not-found-content {
+    padding: 30px 20px;
+    margin: 20px;
+  }
+  
+  .digit {
+    font-size: 100px;
+  }
+  
+  .dynamic-digits {
+    gap: 15px;
+  }
+  
+  .error-title {
+    font-size: 32px;
+  }
+  
+  .error-desc {
+    font-size: 18px;
+    padding: 0 10px;
+  }
+  
+  .redirect-button {
+    padding: 16px 40px;
+    font-size: 18px;
+  }
+  
+  .quick-links {
+    gap: 15px;
+  }
+  
+  .quick-link {
+    padding: 15px;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .digit {
+    font-size: 70px;
+  }
+  
+  .dynamic-digits {
+    gap: 10px;
+  }
+  
+  .error-title {
+    font-size: 28px;
+  }
+  
+  .error-desc {
+    font-size: 16px;
+  }
+  
+  .quick-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .quick-link {
+    width: 200px;
+  }
+}
