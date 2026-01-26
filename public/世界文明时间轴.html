@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界文明时间轴</title>
+    <style>
+        /* 世界文明时间轴模块 - 独立样式 */
+        #world-civilization-timeline * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        #world-civilization-timeline {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            padding: 40px 20px;
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        #world-civilization-timeline .timeline-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin-bottom: 60px;
+            color: #222222;
+            padding-top: 10px;
+            position: relative;
+        }
+        
+        #world-civilization-timeline .timeline-title::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 3px;
+            background-color: #8B4513;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 时间轴容器 */
+        #world-civilization-timeline .timeline {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* 时间轴竖线 - 使用不同颜色 */
+        #world-civilization-timeline .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, #8B4513, #D2691E, #8B4513);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        /* 时间轴项目 */
+        #world-civilization-timeline .civilization {
+            padding: 15px 40px;
+            position: relative;
+            width: 50%;
+            z-index: 2;
+            margin-bottom: 30px;
+        }
+        
+        /* 左右布局 */
+        #world-civilization-timeline .civilization.left {
+            left: 0;
+        }
+        
+        #world-civilization-timeline .civilization.right {
+            left: 50%;
+        }
+        
+        /* 时间轴节点 - 使用不同颜色区分文明 */
+        #world-civilization-timeline .civilization::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            top: 35px;
+            z-index: 3;
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px;
+        }
+        
+        /* 不同文明使用不同节点颜色 */
+        #world-civilization-timeline .civilization.ancient-egypt::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #FFD700;
+        }
+        
+        #world-civilization-timeline .civilization.mesopotamia::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #8B4513;
+        }
+        
+        #world-civilization-timeline .civilization.indus-valley::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #228B22;
+        }
+        
+        #world-civilization-timeline .civilization.ancient-china::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #B22222;
+        }
+        
+        #world-civilization-timeline .civilization.ancient-greece::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #4169E1;
+        }
+        
+        #world-civilization-timeline .civilization.roman-empire::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #800080;
+        }
+        
+        #world-civilization-timeline .civilization.mayan::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #2E8B57;
+        }
+        
+        #world-civilization-timeline .civilization.medieval::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #A52A2A;
+        }
+        
+        #world-civilization-timeline .civilization.renaissance::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #FF4500;
+        }
+        
+        #world-civilization-timeline .civilization.modern::after {
+            box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #1E90FF;
+        }
+        
+        #world-civilization-timeline .civilization.left::after {
+            right: -11px;
+        }
+        
+        #world-civilization-timeline .civilization.right::after {
+            left: -11px;
+        }
+        
+        /* 内容卡片 - 不同文明不同边框色 */
+        #world-civilization-timeline .civilization-content {
+            padding: 25px 30px;
+            background-color: #fafafa;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            border-top: 5px solid;
+        }
+        
+        /* 不同文明的边框颜色 */
+        #world-civilization-timeline .civilization.ancient-egypt .civilization-content {
+            border-top-color: #FFD700;
+        }
+        
+        #world-civilization-timeline .civilization.mesopotamia .civilization-content {
+            border-top-color: #8B4513;
+        }
+        
+        #world-civilization-timeline .civilization.indus-valley .civilization-content {
+            border-top-color: #228B22;
+        }
+        
+        #world-civilization-timeline .civilization.ancient-china .civilization-content {
+            border-top-color: #B22222;
+        }
+        
+        #world-civilization-timeline .civilization.ancient-greece .civilization-content {
+            border-top-color: #4169E1;
+        }
+        
+        #world-civilization-timeline .civilization.roman-empire .civilization-content {
+            border-top-color: #800080;
+        }
+        
+        #world-civilization-timeline .civilization.mayan .civilization-content {
+            border-top-color: #2E8B57;
+        }
+        
+        #world-civilization-timeline .civilization.medieval .civilization-content {
+            border-top-color: #A52A2A;
+        }
+        
+        #world-civilization-timeline .civilization.renaissance .civilization-content {
+            border-top-color: #FF4500;
+        }
+        
+        #world-civilization-timeline .civilization.modern .civilization-content {
+            border-top-color: #1E90FF;
+        }
+        
+        /* 内容样式 */
+        #world-civilization-timeline .civilization-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #222222;
+        }
+        
+        #world-civilization-timeline .civilization-period {
+            font-size: 1.1rem;
+            color: #666666;
+            margin-bottom: 15px;
+            font-style: italic;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        
+        #world-civilization-timeline .civilization-desc {
+            font-size: 1.05rem;
+            color: #444444;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        #world-civilization-timeline .civilization-achievements {
+            font-size: 1rem;
+            color: #555555;
+        }
+        
+        #world-civilization-timeline .civilization-achievements li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        #world-civilization-timeline .civilization-achievements li::before {
+            content: "▸";
+            color: inherit;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 响应式设计 */
+        @media screen and (max-width: 768px) {
+            #world-civilization-timeline .timeline::before {
+                left: 31px;
+            }
+            
+            #world-civilization-timeline .civilization {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            #world-civilization-timeline .civilization::after {
+                left: 23px;
+            }
+            
+            #world-civilization-timeline .civilization.right {
+                left: 0%;
+            }
+            
+            #world-civilization-timeline .civilization.right::after,
+            #world-civilization-timeline .civilization.left::after {
+                left: 23px;
+            }
+            
+            #world-civilization-timeline .timeline-title {
+                font-size: 2.2rem;
+                letter-spacing: 3px;
+            }
+        }
+        
+        /* 动画效果 */
+        #world-civilization-timeline .civilization {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+        
+        #world-civilization-timeline .civilization.right {
+            transform: translateX(30px);
+        }
+        
+        #world-civilization-timeline .civilization.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* 时间轴标尺 */
+        #world-civilization-timeline .time-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #8B4513;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 4;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        #world-civilization-timeline .time-marker.bc-3000 {
+            top: 5%;
+        }
+        
+        #world-civilization-timeline .time-marker.bc-1000 {
+            top: 25%;
+        }
+        
+        #world-civilization-timeline .time-marker.ad-0 {
+            top: 45%;
+        }
+        
+        #world-civilization-timeline .time-marker.ad-1000 {
+            top: 65%;
+        }
+        
+        #world-civilization-timeline .time-marker.ad-2000 {
+            top: 85%;
+        }
+    </style>
+</head>
+<body>
+    <!-- 世界文明时间轴模块 -->
+    <div id="world-civilization-timeline">
+        <h1 class="timeline-title">世界文明时间轴</h1>
+        
+        <div class="timeline">
+            <!-- 时间标记 -->
+            <div class="time-marker bc-3000">公元前3000年</div>
+            <div class="time-marker bc-1000">公元前1000年</div>
+            <div class="time-marker ad-0">公元元年</div>
+            <div class="time-marker ad-1000">公元1000年</div>
+            <div class="time-marker ad-2000">公元2000年</div>
+            
+            <!-- 古埃及文明 -->
+            <div class="civilization left ancient-egypt">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">古埃及文明</h2>
+                    <div class="civilization-period">约公元前3100年 - 公元前332年</div>
+                    <p class="civilization-desc">尼罗河流域的古代文明，以金字塔、法老、象形文字和复杂的宗教体系闻名。古埃及文明持续了近三千年，是人类历史上最持久的文明之一。</p>
+                    <ul class="civilization-achievements">
+                        <li>建造金字塔和狮身人面像</li>
+                        <li>发明象形文字和纸莎草纸</li>
+                        <li>发展天文学和历法（太阳历）</li>
+                        <li>木乃伊制作和复杂的丧葬习俗</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 美索不达米亚文明 -->
+            <div class="civilization right mesopotamia">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">美索不达米亚文明</h2>
+                    <div class="civilization-period">约公元前3500年 - 公元前539年</div>
+                    <p class="civilization-desc">位于两河流域（底格里斯河和幼发拉底河）的文明，被认为是人类最早的文明。苏美尔人、阿卡德人、巴比伦人和亚述人先后在此建立政权。</p>
+                    <ul class="civilization-achievements">
+                        <li>发明楔形文字，最早的文字系统之一</li>
+                        <li>制定《汉谟拉比法典》，最早成文法典</li>
+                        <li>发展数学（六十进制）和天文学</li>
+                        <li>建造空中花园和金字形神塔</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 印度河流域文明 -->
+            <div class="civilization left indus-valley">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">印度河流域文明</h2>
+                    <div class="civilization-period">约公元前3300年 - 公元前1300年</div>
+                    <p class="civilization-desc">又称哈拉帕文明，位于今巴基斯坦和印度西北部。以高度规划的城市、排水系统和神秘的文字系统著称，是古代最发达的城市文明之一。</p>
+                    <ul class="civilization-achievements">
+                        <li>高度规划的城市布局和排水系统</li>
+                        <li>标准化度量衡和砖块尺寸</li>
+                        <li>神秘的印章文字（尚未完全破译）</li>
+                        <li>发达的贸易网络</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 中国古代文明 -->
+            <div class="civilization right ancient-china">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">中国古代文明</h2>
+                    <div class="civilization-period">约公元前2070年 - 公元前221年</div>
+                    <p class="civilization-desc">黄河流域和长江流域发展起来的古代文明，以夏、商、周三代为代表。创造了独特的文字系统、青铜技术和哲学思想，对东亚文化圈产生深远影响。</p>
+                    <ul class="civilization-achievements">
+                        <li>甲骨文和金文，汉字的前身</li>
+                        <li>发达的青铜铸造技术（司母戊鼎）</li>
+                        <li>周礼制度和封建制度</li>
+                        <li>儒家、道家等哲学思想的萌芽</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 古希腊文明 -->
+            <div class="civilization left ancient-greece">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">古希腊文明</h2>
+                    <div class="civilization-period">约公元前800年 - 公元前146年</div>
+                    <p class="civilization-desc">爱琴海地区的古典文明，以城邦制度、民主政治、哲学思想和艺术成就著称。古希腊文化对西方文明产生了根本性的影响。</p>
+                    <ul class="civilization-achievements">
+                        <li>雅典民主政治的发展</li>
+                        <li>苏格拉底、柏拉图、亚里士多德的哲学</li>
+                        <li>荷马史诗《伊利亚特》和《奥德赛》</li>
+                        <li>奥林匹克运动会的起源</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 罗马帝国 -->
+            <div class="civilization right roman-empire">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">罗马帝国</h2>
+                    <div class="civilization-period">公元前27年 - 公元476年（西罗马）</div>
+                    <p class="civilization-desc">古代世界最强大的帝国之一，以其法律体系、工程技术、军事组织和拉丁语遗产闻名。罗马文化深深影响了欧洲、北非和中东地区。</p>
+                    <ul class="civilization-achievements">
+                        <li《罗马法》体系，现代法律的基础</li>
+                        <li>发达的工程建筑（道路、水道、竞技场）</li>
+                        <li>拉丁语和罗马字母的传播</li>
+                        <li>基督教成为国教并传播</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 玛雅文明 -->
+            <div class="civilization left mayan">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">玛雅文明</h2>
+                    <div class="civilization-period">约公元前2000年 - 公元1500年</div>
+                    <p class="civilization-desc">中美洲的古代文明，以其精确的历法、复杂的象形文字、数学体系和金字塔建筑闻名。玛雅文明在数学和天文学方面取得了惊人成就。</p>
+                    <ul class="civilization-achievements">
+                        <li>精确的太阳历和神圣历法</li>
+                        <li>发明"零"的概念和二十进制</li>
+                        <li>复杂的象形文字系统</li>
+                        <li>金字塔和天文观测台建筑</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 中世纪文明 -->
+            <div class="civilization right medieval">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">中世纪文明</h2>
+                    <div class="civilization-period">约公元500年 - 1500年</div>
+                    <p class="civilization-desc">欧洲封建社会时期，以基督教信仰、封建制度、骑士精神和哥特式建筑为特征。这一时期也是伊斯兰黄金时代和亚洲各帝国繁荣时期。</p>
+                    <ul class="civilization-achievements">
+                        <li>哥特式大教堂建筑</li>
+                        <li>大学制度的建立（博洛尼亚、巴黎）</li>
+                        <li《大宪章》签署，限制王权</li>
+                        <li>阿拉伯科学的繁荣（代数、医学）</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 文艺复兴 -->
+            <div class="civilization left renaissance">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">文艺复兴</h2>
+                    <div class="civilization-period">约公元14世纪 - 17世纪</div>
+                    <p class="civilization-desc">欧洲从中世纪向近代过渡的文化运动，以人文主义、科学探索和艺术创新为特征。起源于意大利，后传播至整个欧洲。</p>
+                    <ul class="civilization-achievements">
+                        <li>达芬奇、米开朗基罗的艺术杰作</li>
+                        <li>人文主义思想的兴起</li>
+                        <li>哥白尼日心说的提出</li>
+                        <li>印刷术的普及和知识传播</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 现代文明 -->
+            <div class="civilization right modern">
+                <div class="civilization-content">
+                    <h2 class="civilization-name">现代文明</h2>
+                    <div class="civilization-period">公元18世纪 - 至今</div>
+                    <p class="civilization-desc">以工业革命、科学革命和全球化进程为特征的文明阶段。技术进步、民主制度和全球化深刻改变了人类社会的面貌。</p>
+                    <ul class="civilization-achievements">
+                        <li>工业革命和机械化生产</li>
+                        <li>民主制度和人权观念的确立</li>
+                        <li>信息技术和互联网革命</li>
+                        <li>全球化贸易和文化交流</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 世界文明时间轴动画脚本
+        (function() {
+            'use strict';
+            
+            document.addEventListener('DOMContentLoaded', function() {
+                const timeline = document.getElementById('world-civilization-timeline');
+                if (!timeline) return;
+                
+                const civilizations = timeline.querySelectorAll('.civilization');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.15,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+                
+                civilizations.forEach(civ => {
+                    observer.observe(civ);
+                });
+                
+                // 立即显示前几个
+                setTimeout(() => {
+                    if (civilizations.length > 0) civilizations[0].classList.add('visible');
+                    if (civilizations.length > 1) civilizations[1].classList.add('visible');
+                    if (civilizations.length > 2) civilizations[2].classList.add('visible');
+                }, 200);
+            });
+        })();
+    </script>
+</body>
+</html>
